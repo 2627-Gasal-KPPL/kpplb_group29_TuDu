@@ -8,19 +8,19 @@
 - **Data Storage:** JSON
 - **SDLC Method:** Waterfall
 
-TuDu is a simple command-line application that helps students manage their tasks through the terminal.
+TuDu is a simple command-line application that helps students manage their tasks, including their deadlines, through the terminal.
 
 ## 2. Problem and Users
 
-Students often have assignments from several courses with different deadlines. When these assignments are not recorded properly, students may forget to complete some of them.
+Students often receive assignments from several courses with different deadlines. When these assignments are not recorded properly, students may forget important tasks or miss their deadlines.
 
-TuDu is intended for students who need a simple way to record and manage their tasks through a terminal application.
+TuDu is intended for students who need a simple way to record, view, search, and manage their tasks and deadlines through a terminal application.
 
 ## 3. Project Objectives
 
 The objectives of TuDu are:
-- Allow users to add and record tasks.
-- Allow users to view their task list.
+- Allow users to add tasks with a title and a required deadline.
+- Allow users to view all saved tasks, including their deadlines and completion status.
 - Allow users to mark tasks as completed.
 - Allow users to delete tasks.
 - Allow users to search for tasks by title.
@@ -77,16 +77,16 @@ The schedule below is planned as a 14-day work period. The team will adjust the 
 
 TuDu will provide these main features:
 
-1. **Add Task:** Add a task with a title.
-2. **List Tasks:** Display the tasks stored by the application.
+1. **Add Task:** Add a task with a title and a required deadline.
+2. **List Tasks:** Display all saved tasks, including their deadlines and completion status.
 3. **Mark Task as Done:** Mark a selected task as completed.
 4. **Delete Task:** Delete a selected task.
 5. **Search Task:** Find tasks using a word or phrase in the task title.
 
-Task data will be stored in a JSON file and loaded when the application starts.
+Task data will be stored in a JSON file and loaded when the application starts. The deadline must be entered in the `YYYY-MM-DD` format.
 
 ## 8. Expected Outcome
 
-The expected outcome is a CLI application that runs in a terminal, provides at least four use cases, stores task data in JSON, and gives clear feedback when users enter invalid input.
+The expected outcome is a CLI application that runs in a terminal, provides at least four use cases, requires a deadline for every new task, stores task data in JSON, and gives clear feedback when users enter invalid input.
 
 The project repository will also contain the SDLC documents, source code, README, testing results, and presentation slides required by the course.
