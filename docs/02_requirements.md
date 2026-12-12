@@ -1,29 +1,29 @@
 # Requirements: TuDu
 
-## 1. What the App Must Do
+## 1. Hal yang Harus Dilakukan Aplikasi
 
 | ID | Requirement |
 |---|---|
-| R1 | The user can add a new task by entering a task title and a deadline. |
-| R2 | The application requires every task to have a deadline in `YYYY-MM-DD` format. |
-| R3 | The user can view all saved tasks, including each task's title, deadline, and completion status. |
-| R4 | The user can mark a task as completed by selecting its task number or ID. |
-| R5 | The user can delete a task by selecting its task number or ID. |
-| R6 | The user can search for tasks using a word or phrase in the task title. |
-| R7 | The application saves task data to a JSON file and loads the saved data when the application starts. |
+| R1 | Pengguna dapat menambahkan tugas baru dengan memasukkan judul tugas dan deadline. |
+| R2 | Aplikasi mewajibkan setiap tugas memiliki deadline dengan format `YYYY-MM-DD`. |
+| R3 | Pengguna dapat melihat seluruh tugas yang tersimpan, termasuk judul, deadline, dan status penyelesaian setiap tugas. |
+| R4 | Pengguna dapat menandai tugas sebagai selesai dengan memilih nomor atau ID tugas. |
+| R5 | Pengguna dapat menghapus tugas dengan memilih nomor atau ID tugas. |
+| R6 | Pengguna dapat mencari tugas menggunakan kata atau frasa yang terdapat pada judul tugas. |
+| R7 | Aplikasi menyimpan data tugas ke dalam file JSON dan memuat kembali data yang tersimpan ketika aplikasi dijalankan. |
 
-## 2. Input Validation
+## 2. Validasi Input
 
 | ID | Requirement |
 |---|---|
-| R8 | The application rejects an empty task title and displays a clear error message. |
-| R9 | The application rejects a missing or invalid deadline and displays a clear error message. |
-| R10 | The application rejects an invalid or nonexistent task number/ID when marking or deleting a task, without crashing. |
+| R8 | Aplikasi menolak judul tugas yang kosong dan menampilkan pesan kesalahan yang jelas. |
+| R9 | Aplikasi menolak deadline yang kosong atau tidak valid dan menampilkan pesan kesalahan yang jelas. |
+| R10 | Aplikasi menolak nomor atau ID tugas yang tidak valid atau tidak ditemukan ketika pengguna menandai atau menghapus tugas, tanpa menyebabkan aplikasi berhenti secara tiba-tiba. |
 
-## 3. Notes and Scope
+## 3. Catatan dan Ruang Lingkup
 
-- Each task has a title, a required deadline, and a completion status.
-- The deadline format is `YYYY-MM-DD`.
-- The application is a command-line application and does not require a graphical interface.
-- Task data is stored locally in JSON.
-- Requirements will be referenced by their IDs in the use-case descriptions, design, and test documentation.
+- Setiap tugas memiliki judul, deadline yang wajib diisi, dan status penyelesaian.
+- Format deadline adalah `YYYY-MM-DD`.
+- Aplikasi berbasis command line dan tidak memerlukan antarmuka grafis.
+- Data tugas disimpan secara lokal dalam format JSON.
+- Requirement akan dirujuk menggunakan ID masing-masing dalam dokumentasi use case, design, dan testing.
