@@ -3,12 +3,6 @@ import json
 from datetime import date
 from pathlib import Path
 
-
-# ==========================================
-# BAGIAN 1: PENGELOLAAN DATA DAN TASK
-# Dikerjakan oleh: Earlang Rangga Purwanto
-# ==========================================
-
 # Lokasi file penyimpanan data tugas
 DATA_FILE = Path(__file__).with_name("tasks.json")
 
@@ -165,10 +159,119 @@ def search_tasks(keyword):
         if keyword in task["title"].casefold()
     ]
 
+def show_tasks(tasks):
+    """Menampilkan daftar tugas."""
+    if not tasks:
+        print("Tidak ada tugas.")
+        return
 
-# ==========================================
-# BAGIAN 2: ANTARMUKA CLI
-# Dikerjakan oleh: Ferdyan Dimas Satria
-#
-# Ferdy melanjutkan kode di bawah bagian ini.
-# ==========================================
+    print("\nDAFTAR TUGAS")
+    print("-" * 40)
+
+    for number, task in enumerate(tasks, start=1):
+        status = "Selesai" if task["done"] else "Belum selesai"
+
+        print(f"{number}. [{task['id']}] {task['title']}")
+        print(f"   Deadline : {task['deadline']}")
+        print(f"   Status   : {status}")
+
+    print("-" * 40)
+
+def show_help():
+    """Menampilkan daftar perintah."""
+    print("\nDaftar perintah:")
+    print("add <deadline YYYY-MM-DD> <judul> : Menambahkan tugas")
+    print("list                              : Melihat semua tugas")
+    print("done <nomor/ID>                   : Menandai tugas selesai")
+    print("delete <nomor/ID>                 : Menghapus tugas")
+    print("search <kata kunci>               : Mencari tugas")
+    print("help                              : Menampilkan daftar perintah")
+    print("exit                              : Keluar dari aplikasi")
+
+def main():
+    """Run melalui CLI."""
+    print("=" * 40)
+    print("SELAMAT DATANG DI TuDu")
+    print("Task Management CLI")
+    print("=" * 40)
+
+    show_help()
+
+    while True:
+        try:
+            command = input("\nTuDu> ").strip()
+
+            if not command:
+                continue
+
+            action, _, argument = command.partition(" ")
+            action = action.lower()
+            argument = argument.strip()
+
+            if action == "add":
+                parts = argument.split(maxsplit=1)
+
+                if len(parts) < 2:
+                    print("Format: add <deadline YYYY-MM-DD> <judul>")
+                    continue
+
+                deadline, title = parts
+                task = add_task(title, deadline)
+
+                print(f"Tugas berhasil ditambahkan dengan ID {task['id']}.")
+
+            elif action == "list":
+                show_tasks(list_tasks())
+
+            elif action == "done":
+                if not argument:
+                    print("Masukkan nomor atau ID tugas.")
+                    continue
+
+                task = mark_done(argument)
+
+                if task is None:
+                    print("Tugas tidak ditemukan.")
+                else:
+                    print(f"Tugas '{task['title']}' berhasil diselesaikan.")
+
+            elif action == "delete":
+                if not argument:
+                    print("Masukkan nomor atau ID tugas.")
+                    continue
+
+                task = delete_task(argument)
+
+                if task is None:
+                    print("Tugas tidak ditemukan.")
+                else:
+                    print(f"Tugas '{task['title']}' berhasil dihapus.")
+
+            elif action == "search":
+                if not argument:
+                    print("Masukkan kata kunci pencarian.")
+                    continue
+
+                results = search_tasks(argument)
+                show_tasks(results)
+
+            elif action == "help":
+                show_help()
+
+            elif action == "exit":
+                print("Terima kasih dari TuDu!")
+                break
+
+            else:
+                print("Perintah salah.")
+
+        except ValueError as error:
+            print(f"Error: {error}")
+
+        except (KeyboardInterrupt, EOFError):
+            print("\nAplikasi TuDu dihentikan.")
+            break
+
+
+if __name__ == "__main__":
+    main()
