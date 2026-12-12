@@ -1,0 +1,6 @@
+# File penyimpanan data aplikasi
+src/tasks.json
+
+# Cache Python
+__pycache__/
+*.py[cod]
