@@ -20,10 +20,10 @@ Pengujian dilakukan untuk memastikan seluruh fitur aplikasi TuDu berjalan sesuai
 
 | Test ID | Requirement ID | Test Case | Input | Expected Result | Actual Result | Status | Screenshot |
 |---|---|---|---|---|---|---|---|
-| NT-01 | R8 | Missing argument | `add 2026-12-30` dan `add` | Sistem menolak input judul dan deadline kosong dengan pesan kesalahan: Error: Format perintah salah. Gunakan: add <deadline> <judul> | Error: Format perintah salah. Gunakan: add <deadline> <judul> | PASS | ![missing-argument](testing/NT-01-missing-argument.png) |
+| NT-01 | R8 | Missing argument | `add 2026-12-30` dan `add` | Sistem menolak input judul dan deadline kosong/invalid dengan pesan kesalahan | Pesan error muncul sesuai kategori | PASS | ![missing-argument](testing/NT-01-missing-argument-add.png) |
 | NT-02 | R9 | Invalid Deadline | `add 30-12-2026 Tugas Testing` | Sistem menolak deadline yang tidak valid dengan pesan: Error: Deadline tidak valid. Gunakan format YYYY-MM-DD. | Error: Deadline tidak valid. Gunakan format YYYY-MM-DD. | PASS | ![invalid-deadline](testing/NT-02-invalid-deadline.png) |
-| NT-03 | R10 | Invalid Task ID on Done | `done T999` | Tugas tidak ditemukan. | Tugas tidak ditemukan. | PASS | ![invalid-done](testing/NT-03-invalid-done-id.png) |
-| NT-04 | R10 | Invalid Task ID on Delete | `delete T999` | Tugas tidak ditemukan. | Tugas tidak ditemukan. | PASS | ![invalid-delete](testing/NT-04-invalid-delete-id.png) |
+| NT-03 | R10 | Missing argument on Done and Delete | `done` `delete` | Error: Nomor atau ID tugas tidak boleh kosong. | Error: Nomor atau ID tugas tidak boleh kosong. | PASS | ![missing-argument](testing/NT-01-missing-argument-done-delete.png) |
+| NT-04 | R10 | Invalid Task ID on Done and Delete | `done T999` `delete T999` | Tugas tidak ditemukan. | Tugas tidak ditemukan. | PASS | ![invalid-delete](testing/NT-04-invalid-argument-done-delete.png) |
 
 ## 5.4 Edge Case Testing
 
