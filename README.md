@@ -85,3 +85,4 @@ python src/main.py
 - [Use Case Documentation](docs/03_use_case/use_cases.md)
 - [Use Case Diagram](docs/03_use_case/use_case_diagram.png)
 - [System Design](docs/04_design.md)
+- [Testing](docs/05_testing.md)

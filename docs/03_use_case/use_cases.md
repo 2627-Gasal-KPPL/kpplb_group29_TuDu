@@ -34,7 +34,6 @@
   4. Aplikasi menampilkan pesan bahwa tugas telah ditandai selesai.
 - **Input salah:**
   - Nomor atau ID tidak ditemukan: aplikasi menampilkan pesan bahwa tugas tidak ditemukan.
-  - Nomor atau ID bukan angka: aplikasi meminta User memasukkan angka.
 
 ## UC4: Delete Task
 - **Aktor:** User
@@ -46,7 +45,6 @@
   4. Aplikasi menampilkan pesan bahwa tugas telah dihapus.
 - **Input salah:**
   - Nomor atau ID tidak ditemukan: aplikasi menampilkan pesan bahwa tugas tidak ditemukan.
-  - Nomor atau ID bukan angka: aplikasi meminta User memasukkan angka.
 
 ## UC5: Search Task
 - **Aktor:** User
