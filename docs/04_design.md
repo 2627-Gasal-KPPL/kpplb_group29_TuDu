@@ -38,7 +38,7 @@ Contoh struktur data:
 | Function | Job | Req |
 |---|---|---|
 | `main()` | Menjalankan aplikasi dan menerima perintah dari pengguna | - |
-| `add_task()` | Menambahkan tugas baru | R1, R7, R8 |
+| `add_task()` | Menambahkan tugas baru | R1, R2, R7, R8, R9 |
 | `generate_task_id()` | Membuat ID tugas unik dengan format T001, T002, dan seterusnya | R1, R7 |
 | `validate_title()` | Memeriksa apakah judul tugas tidak kosong | R8 |
 | `validate_deadline()` | Memeriksa deadline dengan format `YYYY-MM-DD` | R2, R9 |

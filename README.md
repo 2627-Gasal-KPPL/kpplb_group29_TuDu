@@ -37,10 +37,15 @@ kpplb_group29_TuDu/
 │   ├── 01_plan.md
 │   ├── 02_requirements.md
 │   ├── 03_use_case/
+│   │   ├── .gitkeep
 │   │   ├── use_case_diagram.png
 │   │   └── use_cases.md
-│   └── 04_design.md
+│   ├── 04_design.md
+│   ├── 05_testing.md
+│   └── testing/
+│       └── [Screenshot pengujian]
 └── src/
+    ├── .gitkeep
     └── main.py
 ```
 
