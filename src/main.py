@@ -71,8 +71,9 @@ def generate_task_id(tasks):
 
 def add_task(title, deadline):
     """Menambahkan tugas baru."""
-    title = validate_title(title)
     deadline = validate_deadline(deadline)
+    title = validate_title(title)
+    
 
     tasks = load_tasks()
 
@@ -96,10 +97,13 @@ def list_tasks():
 
 def find_task(identifier, tasks=None):
     """Mencari tugas berdasarkan nomor urutan atau ID."""
+    identifier = str(identifier).strip()
+
+    if not identifier:
+        raise ValueError("Nomor atau ID tugas tidak boleh kosong.")
+
     if tasks is None:
         tasks = load_tasks()
-
-    identifier = str(identifier).strip()
 
     # Pencarian berdasarkan nomor urutan
     if identifier.isdigit():
@@ -209,28 +213,16 @@ def main():
             argument = argument.strip()
 
             if action == "add":
-                parts = argument.split(maxsplit=1)
-
-                if len(parts) < 2:
-                    raise ValueError(
-                        "Format perintah salah. Gunakan: add <deadline> <judul>"
-                    )
-
-                deadline = parts[0]
-                title = parts[1]
+                deadline, _, title = argument.partition(" ")
 
                 task = add_task(title, deadline)
 
                 print(f"Tugas berhasil ditambahkan dengan ID {task['id']}.")
-
+                
             elif action == "list":
                 show_tasks(list_tasks())
 
             elif action == "done":
-                if not argument:
-                    print("Masukkan nomor atau ID tugas.")
-                    continue
-
                 task = mark_done(argument)
 
                 if task is None:
@@ -239,10 +231,6 @@ def main():
                     print(f"Tugas '{task['title']}' berhasil diselesaikan.")
 
             elif action == "delete":
-                if not argument:
-                    print("Masukkan nomor atau ID tugas.")
-                    continue
-
                 task = delete_task(argument)
 
                 if task is None:
@@ -251,10 +239,6 @@ def main():
                     print(f"Tugas '{task['title']}' berhasil dihapus.")
 
             elif action == "search":
-                if not argument:
-                    print("Masukkan kata kunci pencarian.")
-                    continue
-
                 results = search_tasks(argument)
                 show_tasks(results)
 
