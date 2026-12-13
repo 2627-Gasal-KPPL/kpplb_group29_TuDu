@@ -212,10 +212,13 @@ def main():
                 parts = argument.split(maxsplit=1)
 
                 if len(parts) < 2:
-                    print("Format: add <deadline YYYY-MM-DD> <judul>")
-                    continue
+                    raise ValueError(
+                        "Format perintah salah. Gunakan: add <deadline> <judul>"
+                    )
 
-                deadline, title = parts
+                deadline = parts[0]
+                title = parts[1]
+
                 task = add_task(title, deadline)
 
                 print(f"Tugas berhasil ditambahkan dengan ID {task['id']}.")
