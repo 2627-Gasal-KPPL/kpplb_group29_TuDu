@@ -54,4 +54,4 @@
   2. Aplikasi mencari tugas yang judulnya mengandung kata atau frasa tersebut.
   3. Aplikasi menampilkan tugas yang cocok beserta deadline dan statusnya.
 - **Input salah:**
-  - Tidak ada tugas yang cocok: aplikasi menampilkan pesan bahwa tugas tidak ditemukan.
+  - Tidak ada tugas yang cocok: aplikasi menampilkan pesan "Tidak ada tugas."
