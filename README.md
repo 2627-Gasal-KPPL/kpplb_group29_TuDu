@@ -42,8 +42,9 @@ kpplb_group29_TuDu/
 │   │   └── use_cases.md
 │   ├── 04_design.md
 │   ├── 05_testing.md
-│   └── testing/
-│       └── [Screenshot pengujian]
+│   ├── testing/
+│   │   └── [Screenshot pengujian]
+│   └── slides.pdf
 └── src/
     ├── .gitkeep
     └── main.py
@@ -91,3 +92,4 @@ python src/main.py
 - [Use Case Diagram](docs/03_use_case/use_case_diagram.png)
 - [System Design](docs/04_design.md)
 - [Testing](docs/05_testing.md)
+- [Slides](docs/slides.pdf)
